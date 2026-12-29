@@ -37,10 +37,10 @@ The approved future flow document is scoped to brand_key, account_id, connection
 8. Production QA: independent review, rollback plan, fixture/isolated DB tests, actual account provider permission/identity checks, single authorized sandbox/test contact, verify provider receipt before any expansion. No permission changes, external messaging or production merge in this PR.
 
 ## Release state
-Implementation: isolated draft branch. Local tests only. Current production remains untouched. Runtime integration, persisted flow editor, UI and actual send/reply certification are NOT implemented. Readiness query is non-mutating and must be reviewed against current live schema before re-use. Existing data may change after the baseline audit.
+Implementation: isolated draft branch. Local tests only. Production change limited to the new server-only read-only readiness RPC (migration 20261229000705). Existing production data, credentials, webhooks, send routers, schedules and UI remain untouched. Runtime integration, persisted flow editor, UI and actual send/reply certification are NOT implemented. Readiness query is non-mutating and must be reviewed against current live schema before re-use. Existing data may change after the baseline audit.
 
 ## Exact-account diagnostic RPC
-account-readiness-rpc.sql installs one stable SECURITY INVOKER function only, with execute revoked for PUBLIC, anon and authenticated and granted to service_role. It never selects credential values or message content, mutates data, sends, schedules or authorizes anything. account-readiness-verify.sql checks callable roles and mismatched brand rejection. Rollback: DROP FUNCTION public.social_automation_account_readiness_v2(text,uuid); only after confirming no dependent client. This is not the operational flow executor.
+supabase/migrations/20261229000705_social_automation_account_readiness_v2.sql installs one stable SECURITY INVOKER function only, with execute revoked for PUBLIC, anon and authenticated and granted to service_role. It never selects credential values or message content, mutates data, sends, schedules or authorizes anything. account-readiness-verify.sql checks callable roles and mismatched brand rejection. Rollback: DROP FUNCTION public.social_automation_account_readiness_v2(text,uuid); only after confirming no dependent client. This is not the operational flow executor.
 
 The read-only batch snapshot was executed against 66 Instagram account rows on Dec 28:
 - 50 ACCOUNT_NOT_CONNECTED (first blocker)
@@ -49,3 +49,6 @@ The read-only batch snapshot was executed against 66 Instagram account rows on D
 - 1 FOUNDER_DM_EXCLUDED
 - 0 rows clear observed configuration checks; no provider tests or live outbound authorizations.
 These are account records, not distinct brands/accounts certified by Meta. Additional blockers can coexist.
+
+## Verified deployment receipt (2026-12-28 ET)
+The diagnostic RPC alone was applied to the live Gateway as migration `20261229000705_social_automation_account_readiness_v2`. Post-install tests confirmed service_role execute and SELECT privileges on all referenced tables; anon/authenticated cannot execute, SECURITY INVOKER (not definer), ATF account returned blocked with the expected readiness reasons, and same account with wrong brand returned not_found. The result never authorizes outbound. Supabase security advisor did not mention the new function; unrelated existing findings are outside scope. No provider-oriented action, campaign, thread or credential was changed. The preview engine and catalog still await integration and review.
