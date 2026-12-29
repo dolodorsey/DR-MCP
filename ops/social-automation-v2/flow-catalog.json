@@ -1,0 +1,60 @@
+{
+  "schema": "khg-social-flow-blueprint-catalog-v1",
+  "release_state": "draft_not_bound",
+  "external_sending": "hold",
+  "notes": "These are planning blueprints, not enabled flows. Compile only after exact social account, connection, live program, entity ID, destination URL, consent/policy, and approval checks. All references named below are intended integration destinations, not evidence of a working binding.",
+  "entities": [
+    {
+      "entity": "S.O.S.",
+      "gateway_brand_key": "sos",
+      "binding": "blocked_identity_reconciliation",
+      "flows": [
+        {"name":"Superhero recruitment","triggers":["HERO comment","HERO DM","story reply"],"collect":["service category","service area","provider interest"],"handoff":"provider recruitment","conversion":"verified_provider_application"},
+        {"name":"Civilian assistance","triggers":["HELP DM","service inquiry"],"collect":["service need","general location"],"handoff":"roadside dispatch","conversion":"verified_service_request","guard":"Do not assume emergency dispatch or payment; handoff promptly."},
+        {"name":"Existing Superhero onboarding","triggers":["onboarding question","verified signup event"],"collect":["onboarding stage"],"handoff":"provider support","conversion":"verified_onboarding_completion"},
+        {"name":"Station partner locations","triggers":["STATION DM","location partner question"],"collect":["organization","location type","business contact opt-in"],"handoff":"station partnerships","conversion":"verified_partner_application"},
+        {"name":"Fleet and enterprise accounts","triggers":["FLEET DM","business inquiry"],"collect":["fleet type","city","contact opt-in"],"handoff":"enterprise sales","conversion":"verified_qualified_opportunity"},
+        {"name":"Service feedback","triggers":["verified completed service","inbound feedback"],"collect":["experience feedback"],"handoff":"support","conversion":"verified_resolution"}
+      ]
+    },
+    {
+      "entity":"American Track & Field",
+      "gateway_brand_key":"american_track_field",
+      "binding":"blocked_missing_messaging_program_and_route",
+      "flows":[
+        {"name":"Athlete registration","triggers":["ATHLETE comment","ATHLETE DM"],"collect":["event interest","competition level","age eligibility follow-up"],"handoff":"athlete registration","conversion":"verified_athlete_registration"},
+        {"name":"Teams and coaches","triggers":["TEAM DM","coach inquiry"],"collect":["team type","city","contact opt-in"],"handoff":"team operations","conversion":"verified_team_application"},
+        {"name":"Meet officials and staff","triggers":["OFFICIAL DM","work inquiry"],"collect":["role interest","availability"],"handoff":"staffing","conversion":"verified_staff_application"},
+        {"name":"Venue partnerships","triggers":["VENUE DM","facility inquiry"],"collect":["venue city","facility contact opt-in"],"handoff":"venue partnerships","conversion":"verified_venue_lead"},
+        {"name":"Sponsor qualification","triggers":["SPONSOR DM","partner inquiry"],"collect":["organization","partnership interest"],"handoff":"sponsorship","conversion":"verified_sponsor_opportunity"},
+        {"name":"Meet information","triggers":["SCHEDULE DM","event question"],"collect":["meet interest"],"handoff":"athlete support","conversion":"verified_event_information_request","guard":"Only current approved live calendar, no invented dates."}
+      ]
+    },
+    {
+      "entity":"STUSH",
+      "gateway_brand_key":"stush",
+      "binding":"blocked_legacy_route_and_connection_reconciliation",
+      "flows":[
+        {"name":"Collection discovery","triggers":["DROP comment","collection question"],"collect":["collection interest"],"handoff":"shop support","conversion":"verified_product_view"},
+        {"name":"Product sizing","triggers":["SIZE DM","product question"],"collect":["product reference","sizing question"],"handoff":"shop support","conversion":"verified_product_help"},
+        {"name":"Stock and restock","triggers":["RESTOCK DM","availability inquiry"],"collect":["SKU or product reference","optional restock opt-in"],"handoff":"merchandising","conversion":"verified_restock_opt_in"},
+        {"name":"Order support","triggers":["ORDER DM","delivery inquiry"],"collect":["request type"],"handoff":"authenticated order support","conversion":"verified_support_resolution","guard":"Do not request full payment details or expose order records in social messages."},
+        {"name":"Ambassador interest","triggers":["AMBASSADOR DM","creator inquiry"],"collect":["creator interest","contact opt-in"],"handoff":"ambassador team","conversion":"verified_ambassador_application"},
+        {"name":"Permission-based retention","triggers":["verified checkout","confirmed opt-in"],"collect":["consent scope"],"handoff":"Shopify/Resend policy lane","conversion":"verified_repeat_order","guard":"No automated abandoned-cart messaging without current channel permission and approval."}
+      ]
+    },
+    {
+      "entity":"Nightlife & Events",
+      "gateway_brand_key":null,
+      "binding":"blocked_exact_event_entity_and_account_required",
+      "flows":[
+        {"name":"Event discovery","triggers":["EVENT DM","specific event question"],"collect":["event reference","city"],"handoff":"exact event team","conversion":"verified_event_view"},
+        {"name":"VIP / table inquiry","triggers":["VIP comment","VIP DM"],"collect":["event reference","party size","contact opt-in"],"handoff":"event reservations","conversion":"verified_reservation_request"},
+        {"name":"Birthday celebrations","triggers":["BIRTHDAY DM","celebration question"],"collect":["event reference","celebration date"],"handoff":"exact event concierge","conversion":"verified_event_birthday_lead"},
+        {"name":"Ticket questions","triggers":["TICKET DM","ticket support inquiry"],"collect":["event reference","request type"],"handoff":"ticket support","conversion":"verified_support_resolution","guard":"Use confirmed event inventory and pricing only."},
+        {"name":"Event partner inquiry","triggers":["PARTNER DM","event sponsorship question"],"collect":["organization","event reference","contact opt-in"],"handoff":"exact event partnerships","conversion":"verified_event_partner_lead"},
+        {"name":"Event team interest","triggers":["WORK DM","staffing request"],"collect":["event reference","role interest"],"handoff":"exact event staffing","conversion":"verified_staff_application"}
+      ]
+    }
+  ]
+}
